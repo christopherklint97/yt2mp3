@@ -1,6 +1,16 @@
 # yt2mp3
 
-A simple command-line tool to download YouTube videos as MP3 files.
+A minimal command-line tool to download YouTube videos as high-quality MP3 files. Wraps [yt-dlp](https://github.com/yt-dlp/yt-dlp) with sensible defaults: audio extraction, thumbnail embedding, and metadata tagging in a single command.
+
+## Quick Start
+
+```bash
+# Install dependencies (macOS)
+brew install yt-dlp ffmpeg
+
+# Download a video as MP3
+python3 yt2mp3.py "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+```
 
 ## Requirements
 
@@ -10,80 +20,94 @@ A simple command-line tool to download YouTube videos as MP3 files.
 
 ### Installing Dependencies
 
-**macOS (Homebrew):**
+<details>
+<summary><strong>macOS (Homebrew)</strong></summary>
+
 ```bash
 brew install yt-dlp ffmpeg
 ```
+</details>
 
-**Debian/Ubuntu:**
+<details>
+<summary><strong>Debian / Ubuntu</strong></summary>
+
 ```bash
 sudo apt-get update && sudo apt-get install -y yt-dlp ffmpeg
 ```
+</details>
 
-**Arch Linux:**
+<details>
+<summary><strong>Arch Linux</strong></summary>
+
 ```bash
 sudo pacman -S yt-dlp ffmpeg
 ```
+</details>
 
-**Fedora:**
+<details>
+<summary><strong>Fedora</strong></summary>
+
 ```bash
 sudo dnf install yt-dlp ffmpeg
 ```
+</details>
 
-**Via pipx (yt-dlp only):**
+<details>
+<summary><strong>pip / pipx (yt-dlp only)</strong></summary>
+
 ```bash
 pipx install yt-dlp
-# Still install ffmpeg via your package manager
+# Still install ffmpeg via your system package manager
 ```
+</details>
 
 ## Usage
 
-```bash
-python3 yt2mp3.py <youtube_url> [-o <output_template>] [-q <quality>]
+```
+python3 yt2mp3.py <url> [-o TEMPLATE] [-q QUALITY]
 ```
 
-### Options
-
 | Option | Description | Default |
-|--------|-------------|---------|
+|---|---|---|
 | `-o, --output` | Output filename template | `%(title)s.%(ext)s` |
-| `-q, --quality` | Audio quality in kbps | `192` |
+| `-q, --quality` | Audio bitrate in kbps | `192` |
 
 ### Examples
 
-Download a video with default settings:
 ```bash
+# Default settings — saves as "Video Title.mp3"
 python3 yt2mp3.py "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-```
 
-Download with custom quality (320 kbps):
-```bash
+# Higher quality (320 kbps)
 python3 yt2mp3.py "https://youtu.be/abc123" -q 320
-```
 
-Download with custom filename template:
-```bash
+# Custom filename: "Channel Name - Video Title.mp3"
 python3 yt2mp3.py "https://youtu.be/abc123" -o "%(uploader)s - %(title)s.%(ext)s"
 ```
 
 ### Output Template Variables
 
-Common template variables (from yt-dlp):
-- `%(title)s` - Video title
-- `%(uploader)s` - Channel name
-- `%(ext)s` - File extension (always `mp3`)
-- `%(id)s` - Video ID
-- `%(upload_date)s` - Upload date (YYYYMMDD)
+These are passed directly to yt-dlp. Common ones:
 
-See [yt-dlp output template documentation](https://github.com/yt-dlp/yt-dlp#output-template) for more options.
+| Variable | Description |
+|---|---|
+| `%(title)s` | Video title |
+| `%(uploader)s` | Channel name |
+| `%(ext)s` | File extension (always `mp3`) |
+| `%(id)s` | Video ID |
+| `%(upload_date)s` | Upload date (`YYYYMMDD`) |
 
-## Features
+See the full list in the [yt-dlp output template docs](https://github.com/yt-dlp/yt-dlp#output-template).
 
-- Extracts audio and converts to MP3
-- Embeds thumbnail as cover art
-- Adds metadata tags
-- Single video mode (ignores playlists)
+## What It Does
+
+Under the hood, `yt2mp3` runs `yt-dlp` with these flags:
+
+- `--extract-audio --audio-format mp3` — extract and convert to MP3
+- `--embed-thumbnail` — embed the video thumbnail as cover art
+- `--add-metadata` — tag the file with title, artist, etc.
+- `--no-playlist` — download only the single video, not the full playlist
 
 ## License
 
-MIT
+[MIT](LICENSE)
